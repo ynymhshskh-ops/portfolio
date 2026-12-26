@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yusr Abd Hassan | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Yusr Abd Hassan, a second-year Artificial Intelligence student at the University of Mosul. It shows education, HTML and CSS skills and contact details on a single page.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5fb;--ink:#161c3d;--soft:#4d5578;--accent:#3346c4;--band:#232f8f;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11152b;--ink:#eceefb;--soft:#b2b8da;--accent:#a3b0ff;--band:#27349c}}
+:root[data-theme="dark"]{--bg:#11152b;--ink:#eceefb;--soft:#b2b8da;--accent:#a3b0ff;--band:#27349c}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif}
+header{background:var(--band);color:var(--on);padding:56px 24px 40px}
+.wrap{max-width:640px;margin:auto}
+h1{font:600 clamp(2.4rem,11vw,4rem)/1.05 Fraunces,Georgia,serif;margin:0 0 12px}
+header p{margin:0}
+section{padding:28px 24px 0}
+section .wrap{border-top:2px solid var(--accent);padding-top:12px}
+h2{font:600 1.5rem Fraunces,Georgia,serif;margin:0 0 6px}
+p{margin:0 0 6px;color:var(--soft)}
+header p{color:var(--on)}
+a{color:var(--accent);overflow-wrap:anywhere}
+.skills{display:flex;gap:12px}
+.skills span{border:2px solid var(--accent);border-radius:8px;padding:8px 20px;font-weight:600}
+section:last-of-type{padding-bottom:40px}
+button{font:600 1rem Figtree,system-ui,sans-serif;color:var(--ink);background:none;border:2px solid var(--accent);border-radius:8px;padding:8px 16px;cursor:pointer}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:8px 0 12px}
+#board button{aspect-ratio:1;padding:0;font-size:2.5rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Yusr Abd Hassan</h1>
+<p>Artificial Intelligence student at the University of Mosul</p>
+</div></header>
+<main>
+<section><div class="wrap"><h2>About me</h2>
+<p>I am a second-year Artificial Intelligence student based in Mosul, Iraq, with skills in building web pages using HTML and CSS.</p></div></section>
+<section><div class="wrap"><h2>Education</h2>
+<p><strong>University of Mosul</strong></p>
+<p>Department of Artificial Intelligence, second year</p></div></section>
+<section><div class="wrap"><h2>Skills</h2>
+<div class="skills"><span>HTML</span><span>CSS</span></div></div></section>
+<section><div class="wrap"><h2>Projects</h2>
+<p><strong>X and O game</strong> for two players, built with HTML, CSS and JavaScript.</p>
+<p id="st" aria-live="polite"></p>
+<div id="board"></div>
+<button id="again">Play again</button>
+<script>
+(()=>{const g=id=>document.getElementById(id),W=["012","345","678","036","147","258","048","246"];let turn,over;
+const cells=[...Array(9)].map((_,i)=>{const c=document.createElement("button");g("board").append(c);c.onclick=()=>{if(over||c.textContent)return;c.textContent=turn;
+if(W.some(l=>[...l].every(j=>cells[j].textContent===turn))){over=true;g("st").textContent=turn+" wins!"}
+else if(cells.every(x=>x.textContent)){over=true;g("st").textContent="Draw!"}
+else{turn=turn==="X"?"O":"X";g("st").textContent="Turn: "+turn}};c.setAttribute("aria-label","Square "+(i+1));return c});
+const reset=()=>{turn="X";over=false;cells.forEach(c=>c.textContent="");g("st").textContent="Turn: X"};g("again").onclick=reset;reset()})();
+</script>
+</div></section>
+<section><div class="wrap"><h2>Contact</h2>
+<p>Email: <a href="mailto:yusr.25cs556@student.uomosul.edu.iq">yusr.25cs556@student.uomosul.edu.iq</a></p>
+<p>Phone: <a href="tel:+9647761426406">+964 776 142 6406</a></p>
+<p>Location: Mosul, Iraq</p></div></section>
+</main>
+</body>
+</html>
